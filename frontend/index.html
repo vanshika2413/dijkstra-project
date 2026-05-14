@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shortest Path Finder | Dijkstra's Algorithm</title>
+    <meta name="description" content="A modern, interactive Dijkstra's Algorithm visualizer for pathfinding in graphs." />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="title-section">
+          <h1>PathFinder Pro</h1>
+          <p>Dijkstra's Algorithm Visualizer</p>
+        </div>
+
+        <div class="controls-group">
+          <h3>Environment</h3>
+          <button id="btn-load-city" class="btn btn-secondary">
+             🏙️ Load City Map
+          </button>
+          <button id="btn-clear" class="btn btn-secondary">
+             🧹 Clear Graph
+          </button>
+        </div>
+
+        <div class="controls-group">
+          <h3>Graph Controls</h3>
+          <p style="font-size: 0.75rem; color: var(--text-secondary);">
+            Click workspace to add nodes.<br>
+            Drag between nodes to add edges.
+          </p>
+          <button id="btn-reset-path" class="btn btn-secondary">
+            🔄 Reset Path
+          </button>
+        </div>
+
+        <div class="controls-group" style="margin-top: auto;">
+          <h3>Dijkstra Engine</h3>
+          <button id="btn-run" class="btn btn-primary">
+             🚀 Find Shortest Path
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <svg id="graph-svg"></svg>
+        <div class="hint">Click to place a node • Drag handles for edges</div>
+      </main>
+
+      <aside class="info-panel">
+        <div class="card animate-in" style="animation-delay: 0.1s;">
+          <h4>System Status</h4>
+          <p id="status-text">Waiting for input...</p>
+        </div>
+
+        <div id="result-card" class="card animate-in" style="animation-delay: 0.2s; display: none;">
+          <h4>Results</h4>
+          <p id="distance-text">Total Distance: 0</p>
+          <div id="path-display" class="path-list"></div>
+        </div>
+
+        <div class="card animate-in" style="animation-delay: 0.3s;">
+          <h4>Complexity</h4>
+          <p style="font-size: 0.875rem; font-weight: 500;">
+            Time: O((V + E) log V)<br>
+            Space: O(V + E)
+          </p>
+          <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 8px;">
+            Optimized using Min-Heap priority queue.
+          </p>
+        </div>
+
+        <div class="card animate-in" style="animation-delay: 0.4s;">
+          <h4>About</h4>
+          <p style="font-size: 0.75rem; color: var(--text-secondary);">
+            This project uses Dijkstra's greedy approach to find the single-source shortest path in a weighted graph.
+          </p>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
